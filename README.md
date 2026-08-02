@@ -1,37 +1,11 @@
-# ILOVEMOON 🌕
-
-Have you ever taken hundreds of photos of the night sky, but only a few actually had a good shot of the moon? I built this little script to solve exactly that problem! 
-
-**ILOVEMOON** is a simple Python tool that automatically scans through a folder full of images, finds the ones that actually have a moon in them, and copies them over to a new folder for you. It saves you the hassle of manually clicking through hundreds of dark photos.
-
-## How it works 🧠
-
+# ILOVEMOON 
+ILOVEMOON is a simple Python tool that automatically scans through a folder full of images, finds the ones that actually have a moon in them, and copies them over to a new folder for you. It saves you the hassle of manually clicking through hundreds of dark photos.
+## How it works 
 It uses AI (specifically OpenAI's CLIP model via the Hugging Face `transformers` library) to do "zero-shot image classification." Basically, it looks at each picture and asks, "Is this a clear photo of a moon in the sky?" If the AI is at least 60% confident that it is, the script copies the image over to your selected output folder. 
 
-No command-line arguments are needed! The script uses simple pop-up windows (via Tkinter) to let you easily choose your input and output folders.
-
-## Prerequisites 🛠️
-
+## Prerequisites 
 You'll need Python installed, along with a few libraries. You can install the required packages using pip:
 
 ```bash
 pip install Pillow transformers torch
 ```
-*(Note: `torch` is required by the transformers library to run the model).*
-
-## How to use it 🚀
-
-1. Clone or download this repository.
-2. Open your terminal or command prompt and run:
-   ```bash
-   python main.py
-   ```
-3. A pop-up window will appear asking you to select your **Input Folder** (where all your messy, unsorted photos are).
-4. A second pop-up will ask you to select an **Output Folder** (where you want the script to save the moon pictures).
-5. Sit back and watch it work! The first time you run it, it might take a moment to download the AI model. After that, it'll start scanning and copying your moon photos.
-
-## Notes 📝
-
-- Supported image formats: `.jpg`, `.jpeg`, `.png`, `.bmp`, `.webp`
-- The script *copies* the images, so your original files are perfectly safe and won't be deleted or modified.
-- It handles duplicate filenames automatically, so you don't have to worry about files overwriting each other.
