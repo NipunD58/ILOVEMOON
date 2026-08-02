@@ -7,9 +7,9 @@ from transformers import pipeline
 
 def select_folder(title):
     root = tk.Tk()
-    root.withdraw() # Hide the main window
+    root.withdraw() 
     
-    # Force the dialog to appear on top
+
     root.attributes('-topmost', True)
     
     folder_path = filedialog.askdirectory(title=title)
@@ -18,8 +18,7 @@ def select_folder(title):
     return folder_path
 
 def process_images(input_folder, output_folder):
-    # Initialize the zero-shot image classification pipeline
-    # This uses OpenAI's CLIP model which is excellent for finding specific objects accurately
+
     print("\nLoading AI model... (This might take a moment and download the model if it's your first time running this)")
     try:
         classifier = pipeline("zero-shot-image-classification", model="openai/clip-vit-base-patch32")
@@ -32,8 +31,7 @@ def process_images(input_folder, output_folder):
         return
 
     candidate_labels = ["a clear photo of a moon in the sky", "a photo without a moon"]
-    
-    # Supported image extensions
+
     valid_extensions = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
     
     found_moon_count = 0
@@ -49,26 +47,22 @@ def process_images(input_folder, output_folder):
                 total_images += 1
                 
                 try:
-                    # Open the image
+
                     image = Image.open(file_path)
                     
-                    # Ensure image is in RGB mode (required for CLIP)
+
                     if image.mode != "RGB":
                         image = image.convert("RGB")
-                    
-                    # Perform classification
+
                     results = classifier(image, candidate_labels=candidate_labels)
-                    
-                    # The results are sorted by score in descending order
+
                     top_label = results[0]["label"]
                     top_score = results[0]["score"]
-                    
-                    # If the top label is our moon label and the confidence is reasonably high
+
                     if top_label == candidate_labels[0] and top_score > 0.60:
-                        # Copy to output folder
                         dest_path = os.path.join(output_folder, file)
                         
-                        # Handle duplicate filenames in the output folder
+
                         if os.path.exists(dest_path):
                             base, extension = os.path.splitext(file)
                             dest_path = os.path.join(output_folder, f"{base}_{total_images}{extension}")
