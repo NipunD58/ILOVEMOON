@@ -9,3 +9,6 @@ You'll need Python installed, along with a few libraries. You can install the re
 ```bash
 pip install Pillow transformers torch
 ```
+## Usage
+To use, just download the exe file from the relaese section and run it
+then you will see a option to select the input folder and output folder and then just let the magic happen
